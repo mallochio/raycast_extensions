@@ -1,0 +1,16 @@
+# Check dependency versions weekly; group updates to reduce PR noise.
+# Security alerts and security updates are configured separately in GitHub settings.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directories:
+      - "/query-gemini"
+      - "/query-portkey"
+      - "/query-vercel"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 2
+    groups:
+      npm-updates:
+        patterns:
+          - "*"
